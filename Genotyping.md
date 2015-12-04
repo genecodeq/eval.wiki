@@ -16,6 +16,37 @@ To perform mapping to variant calls using [Gatk best practice guide](https://www
 | gatk.mapping.variantcalls.bqsr.sh |  |
 | gatk.mapping.variantcalls.nobqsr.sh | BQSR steps are not performed |
 
+Before using these scripts, you need to configure them by setting the paths to the required tools:
+
+`TOOLSPATH=/enter/your/path/to/tools`
+
+Alternatively, you can also update the paths to all the used tools:
+
+```
+PERL=$TOOLSPATH/perl/perl
+BWA=$TOOLSPATH/bwa-0.7.12/bwa
+SAMTOOLS=$TOOLSPATH/samtools/samtools
+BCFTOOLS=$TOOLSPATH/bcftools/bcftools
+VCFUTILS=$TOOLSPATH/vcfutils/vcfutils.pl
+GATKPATH=$TOOLSPATH/gatk/GenomeAnalysisTK.jar
+
+JAVA=$TOOLSPATH/java/java
+
+AMREF=$TOOLSPATH/1000genomes/hs37d5.seq
+REF=$TOOLSPATH/1000genomes/hs37d5.fa
+REFNAME=$TOOLSPATH/1000genomes/hs37d5
+INDELMILLS=$TOOLSPATH/variants/Mills_and_1000G_gold_standard.indels.b37.vcf
+DBSNP=$TOOLSPATH/variants/dbsnp_138.b37.vcf
+```
+
+Please consult the paper for the specific versions of the tools that have been used.
+
+Once all the tools have been configured, you can run mapping to variant calls using the following example command (in this case to SRR622461 reads):
+
+`/path/to/gatk.mapping.variantcalls.bqsr.sh /path/to/SRR622461_1.filt.fastq /path/to/SRR622461_2.filt.fastq /path/to/SRR622461.filt.fastq /path/to/output/dir/ SRR622461 test NA12878`
+
+Running this script will produce the mapping (in BAM format) and vcf files using the Gatk Haplotype caller. Please note that arguments `test` and `NA12878` are optional in the command above. Please consult the scripts for further details.
+
 ### Reproducing genotyping results presented in tables
 
 1. Download genotyping [results](http://www.petagene.com/eval/genecodeq/results.tar.gz) and unpack them to a directory e.g. /path/to/results
