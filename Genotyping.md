@@ -1,6 +1,20 @@
-This page outlines the steps taken to perform genotyping on the datasets.
+This page outlines the steps taken to perform genotyping.
 
-### Completed variant calling
+### Performing mapping to variant calls
+
+To perform mapping to variant calls using [samtools recommended workflows](http://www.htslib.org/workflow/) use the following two scripts:
+
+| script filename | remarks |
+| ------------- |-------------|
+| samtools.mapping.variantcalls.bqsr.sh |  |
+| samtools.mapping.variantcalls.nobqsr.sh | BQSR steps are not performed |
+
+To perform mapping to variant calls using [Gatk best practice guide](https://www.broadinstitute.org/gatk/guide/best-practices.php) use the following two scripts:
+
+| script filename | remarks |
+| ------------- |-------------|
+| gatk.mapping.variantcalls.bqsr.sh |  |
+| gatk.mapping.variantcalls.nobqsr.sh | BQSR steps are not performed |
 
 ### Reproducing genotyping results presented in tables
 
