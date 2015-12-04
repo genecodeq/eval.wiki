@@ -3,8 +3,11 @@ This repository contains detailed information for evaluation of GeneCodeq. This 
 GeneCodeq utilises coding theory as a foundation and uses available evidence under a Bayesian statistical model to adjust quality scores in genomic datasets, leading to substantial improvements in compressibility of these datasets.
 
 This site contains information and related instructions about the following:
-1. Using GeneCodeq - see instructions in GeneCodeq-Guide
-2. Datasets - sample datasets used for the evaluation
-3. Compression - see further details on Compression 
-4. Genotyping - see further details on Genotyping
 
+1. Using GeneCodeq - see instructions in GeneCodeq-Guide
+
+1. Datasets - sample datasets used for the evaluation
+
+1. Compression - see further details on Compression 
+
+1. Genotyping - see further details on Genotyping
