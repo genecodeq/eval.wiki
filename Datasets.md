@@ -22,9 +22,9 @@ To extract fastq files from chromosome 1 of this dataset, the following Picard c
 
 ### SRR794330
 This is a NA19240 dataset from 1000 Genomes Project and consists of the following files:
-* [SRR794330_1.filt.fastq](ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/phase3/data/NA19240/sequence_
-read/SRR794330_1.filt.fastq)
-* [SRR794330_2.filt.fastq](ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/phase3/data/NA19240/sequence_
-read/SRR794330_2.filt.fastq)
-* [SRR794330.filt.fastq](ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/phase3/data/NA19240/sequence_
-read/SRR794330.filt.fastq)
+* [SRR794330_1.filt.fastq.gz](ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/phase3/data/NA19240/sequence_
+read/SRR794330_1.filt.fastq.gz)
+* [SRR794330_2.filt.fastq.gz](ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/phase3/data/NA19240/sequence_
+read/SRR794330_2.filt.fastq.gz)
+* [SRR794330.filt.fastq.gz](ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/phase3/data/NA19240/sequence_
+read/SRR794330.filt.fastq.gz)
