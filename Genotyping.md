@@ -1,3 +1,4 @@
+This page outlines the steps taken to perform genotyping on the datasets.
 
 * Download the vcf files from the following link 
 
