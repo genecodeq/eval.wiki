@@ -1,4 +1,7 @@
+
 This page outlines the steps taken to perform compression of the datasets.
+
+## Approaches
 
 * Illumina 8-bin
 
@@ -27,3 +30,14 @@ This page outlines the steps taken to perform compression of the datasets.
 * QVZ
 
 * Qualcomp
+
+## Reporting bits/QS (bits per quality score)
+
+After applying compression approaches above, quality scores are extracted out of fastq files and then compressed using three different lossless compressors: bzip2, 7-zip and gzip. 
+### Extracting quality scores
+
+### Compression
+* bzip2
+* 7-zip (PPMd mode)
+* gzip
+
