@@ -1,4 +1,4 @@
-To apply GeneCodeq to the sample datasets, follow the guide provided below:
+To apply GeneCodeq to the sample datasets, follow this guide.
 
 ### Download GeneCodeq
 Binaries:
