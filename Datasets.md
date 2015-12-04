@@ -10,6 +10,7 @@ This is a NA12878 dataset from 1000 Genomes Project and consists of the followin
 The original dataset from the [Garvan Institute of Medical Research](http://www.garvan.org.au/) consists of the following files:
 * [NA12878J_HiSeqX_R1](https://dnanexus-rnd.s3.amazonaws.com/NA12878-xten/reads/NA12878J_HiSeqX_R1.fastq.gz)
 * [NA12878J_HiSeqX_R2](https://dnanexus-rnd.s3.amazonaws.com/NA12878-xten/reads/NA12878J_HiSeqX_R2.fastq.gz)
+
 However, only chromosome 1 has been used for this study. To extract this chromosome, download the [mapped bam file](https://dnanexus-rnd.s3.amazonaws.com/NA12878-xten/mappings/NA12878J_HiSeqX_R1.bam) and the associated [index file](https://dnanexus-rnd.s3.amazonaws.com/NA12878-xten/mappings/NA12878J_HiSeqX_R1.bam.bai)
 and then use the following command to extract chromosome 1: 
 
