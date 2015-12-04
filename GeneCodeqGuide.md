@@ -1,6 +1,6 @@
-To run GeneCodeq, you need to download the binary below and the corpus database.
+To apply GeneCodeq to the sample datasets, follow the guide provided below:
 
-### Downloads
+### Download GeneCodeq
 Binaries:
 * Ubuntu 14.04 distribution
 * CentOS 6
@@ -8,7 +8,20 @@ Binaries:
 * MacOS
 * Windows 64
 
-Corpus database for the human genome can be downloaded from [here](http://www.petagene.com/eval/genecodeq/corpus.tar.gz). Please note that this is a 21 GiB file.
+Corpus database [corpus.tar.gz](http://www.petagene.com/eval/genecodeq/corpus.tar.gz) for the human genome, available from this [link](http://www.petagene.com/eval/genecodeq/corpus.tar.gz). Please note that this is a 21 GiB file.
+
+Unpacking corpus.tar.gz will result in the following files:
+
+| file name     | description   |
+| ------------- |-------------|
+| hs37d5.seq      | placeholder file |
+| hs37d5.seq.2bit | 2-bit encoded version of hs37d5.fa, but only including human chromosomes (excludes non-human regions) |
+| hs37d5.seq.Nidx | marks regions of Ns as start position and length (as 2-bit encoding discards Ns) |
+| hs37d5.seqidx	| start position of each chromosome |
+| hs37d5.seq.idx.32 | an index for hs37d5.seq.2bit |
+| 1kGenomeProjectT16.vcf | set of variants derived from 1000 Genomes Project with minimum frequency (h) of 16 |
+
+These files are required in order to run GeneCodeq.
 
 ### System requirements
 A system with at least 32GB of RAM is required for running the GeneCodeq binary.
