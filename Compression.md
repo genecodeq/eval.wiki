@@ -117,7 +117,7 @@ To decompress QualComp files, use the following corresponding commands:
 
 ### GeneCodeq
 
-You need to download and unpack the the GeneCodeq [corpus](http://www.petagene.com/eval/genecodeq/corpus.tar.gz). See [GeneCodeq Guide](./GeneCodeqGuide) for more details.
+You need to download and unpack the the GeneCodeq [corpus](http://www.petagene.com/eval/genecodeq/corpus.tar.gz). See the [GeneCodeq Guide](./GeneCodeqGuide) for more details.
 #### GeneCodeq with set of variants from 1000 Genomes project
 
 `> genecodeq -r /path/to/hs37d5.seq -v /path/to/1kGenomeProjectT16.vcf -i in.fastq -o out.fastq`
@@ -162,7 +162,9 @@ The resulting QS file is then compressed using standard compression tools: bzip2
 
 ### Compression
 
-* **bzip2**, a block-sorting file compressor.  (Version 1.0.6, 6-Sept-2010.)
+#### bzip2
+
+* bzip2, a block-sorting file compressor.  (Version 1.0.6, 6-Sept-2010.)
 
 Command line:
 
@@ -170,13 +172,17 @@ Command line:
 
 The command above will create a file named in.fastq.QS.bz2, which can be used to measure bits/QS (sizeof(in.fastq.QS.bz2) * 8 / sizeof(in.fastq.QS)).
 
+#### 7-zip PPMd
+
 * **7-zip**, p7zip Version 9.20, 2010-11-18
 
-Command line for PPMd mode:
+Command line:
 
 `7z a -m0=PPMd in.fastq.QS.ppmd in.fastq.QS`
 
 The command above will compress in.fastq.QS into in.fastq.QS.ppmd. The bits/QS rate can be measured using a similar formula to the one reported in bzip2.
+
+#### GZIP
 
 * gzip, version 1.6
 
