@@ -5,7 +5,7 @@ This page outlines the steps taken to perform compression of the datasets.
 
 #### Illumina 8-bin
 
-Code for applying Illumina 8-bin is available in the file [il8b.cpp](../il8b.cpp)
+Code for applying Illumina 8-bin is available in the file [il8b.cpp](../blob/master/il8b.cpp)
 
 Compile using gcc with the following command:
 
@@ -17,7 +17,7 @@ Perform il8b quantisation using the following command:
 
 #### PBlock
 
-Code for applying P-Block is available in the file [pblock.cpp](../pblock.cpp)
+Code for applying P-Block is available in the file [pblock.cpp](../blob/master/pblock.cpp)
 
 Compile using gcc with the following command:
 
