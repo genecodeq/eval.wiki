@@ -1,7 +1,7 @@
 
 This page outlines the steps taken to perform compression of the datasets.
 
-### Other approaches
+### Applying lossy compression using existing techniques
 
 #### Illumina 8-bin
 
@@ -49,30 +49,27 @@ For R-Block (R=1.15), use the following command:
 
 #### Quartz
 
-
 Quartz [binaries](http://yunwilliamyu.net/quartz/quartz-bin-0.1.1.tar.bz2) were downloaded from the Quartz [homepage](http://groups.csail.mit.edu/cb/quartz/). Follow instructions on the homepage to download the corpus dictionaries. Please note the memory system requirements!
 
-* Regular quartz: Once the setup is ready, run command:
+##### Regular quartz
+
+Once the setup is ready, run command:
 
 `quartz dec200.bin.sorted 'S' 8 0 in.fastq`
 
-* Quartz, with a corpus derived from hs37d5
+##### Quartz, with a corpus derived from hs37d5
 
 Download and unpack the corpus from the following [link](http://www.petagene.com/eval/genecodeq/hs37d5.bin.sorted.gz): 
 
-Use the new corpus with quartz:
+Using the new corpus with quartz:
 
 `quartz /path/to/dec200.bin.sorted 'Q' 16 0 in.fastq`
 
-* Quartz, with pre-applied Illumina 8-bin 
+##### Quartz, with pre-applied Illumina 8-bin 
 
-1. Apply Illumina 8-bin:
+1. Apply Illumina 8-bin: `il8b convert in.fastq -o in.il8b.fastq`
 
-`il8b convert in.fastq -o in.il8b.fastq`
-
-1. Apply quartz:
-
-`quartz /path/to/dec200.bin.sorted 'Q' 16 0 in.il8b.fastq`
+1. Apply quartz: `quartz /path/to/dec200.bin.sorted 'Q' 16 0 in.il8b.fastq`
 
 #### Leon
 
@@ -90,11 +87,11 @@ Download qvz from its [github repository](https://github.com/mikelhernaez/qvz). 
 
 The 'QVZ 0.6' results were obtained by using the following qvz compression options.
 
-`bin/qvz -c 3 -f 0.6 in.fastq out.qvz`
+`bin/qvz -c 3 -r 0.6 in.fastq out.qvz`
 
 Similarly, 'QVZ 0.8' results were obtained using the following:
 
-`bin/qvz -c 3 -f 0.8 in.fastq out.qvz`
+`bin/qvz -c 3 -r 0.8 in.fastq out.qvz`
 
 For genotyping, decompression was first done using the following command:
 
