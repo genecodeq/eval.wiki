@@ -60,11 +60,27 @@ Download and unpack the corpus from the following [link](http://www.petagene.com
 
 Use the new corpus with quartz:
 
-`quartz dec200.bin.sorted 'S' 8 0 in.fastq`
+`quartz /path/to/dec200.bin.sorted 'Q' 16 0 in.fastq`
 
 * Quartz, with pre-applied Illumina 8-bin 
 
+1. Apply Illumina 8-bin:
+
+`il8b convert in.fastq -o in.il8b.fastq`
+
+1. Apply quartz:
+
+`quartz /path/to/dec200.bin.sorted 'Q' 16 0 in.il8b.fastq`
+
 * Leon
+
+Download Leon 1.0.0 source code from the GATB [homepage](http://www.gatb.fr/sources-url/). Follow the package instructions to build the codebase. In order to assess the impact of lossy compression of quality scores in genotyping, compression is followed by decompression to extract the sequence information.
+
+`leon -file /path/to/in.fastq -c -nb-cores 8`
+
+`leon -file /path/to/in.fastq.leon -d`
+
+*NB*: Make sure that your fastq file doesn't have multiple '.' characters in the filename. E.g. `SRR622461_1.filt.fastq` will *not* decompress correctly whereas a renamed version `SRR622461_1_filt.fastq` will do.
 
 * QVZ
 
@@ -96,6 +112,10 @@ After applying compression approaches above, quality scores are extracted out of
 
 ### Compression
 * bzip2
+
 * 7-zip (PPMd mode)
+
+`7z a -m0=PPMd SRR622461.filt.leon.fastq.QS.ppmd SRR622461.filt.leon.fastq.QS`
+
 * gzip
 
