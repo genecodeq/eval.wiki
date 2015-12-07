@@ -3,7 +3,7 @@ This page outlines the steps taken to perform compression of the datasets.
 
 ### Other approaches
 
-* Illumina 8-bin
+#### Illumina 8-bin
 
 Code for applying Illumina 8-bin is available in the github repository (il8b.cpp)
 
@@ -15,7 +15,7 @@ Perform il8b quantisation using the following command:
 
 `il8b convert in.fastq -o out.fastq`
 
-* PBlock
+#### PBlock
 
 Code for applying P-Block is available in the github repository (pblock.cpp)
 
@@ -31,7 +31,7 @@ For P-Block P=4, use the following command:
 
 `pblock /path/to/in.fastq 8 > /path/to/out.fastq`
 
-* RBlock
+#### RBlock
 
 Code for applying R-Block is available in the github repository (rblock.cpp)
 
@@ -47,10 +47,12 @@ For R-Block (R=1.15), use the following command:
 
 `rblock /path/to/in.fastq 1.15 > /path/to/out.fastq`
 
-* Quartz
+#### Quartz
+
 
 Quartz [binaries](http://yunwilliamyu.net/quartz/quartz-bin-0.1.1.tar.bz2) were downloaded from the Quartz [homepage](http://groups.csail.mit.edu/cb/quartz/). Follow instructions on the homepage to download the corpus dictionaries. Please note the memory system requirements!
-Once the setup is ready, run command:
+
+* Regular quartz: Once the setup is ready, run command:
 
 `quartz dec200.bin.sorted 'S' 8 0 in.fastq`
 
@@ -72,7 +74,7 @@ Use the new corpus with quartz:
 
 `quartz /path/to/dec200.bin.sorted 'Q' 16 0 in.il8b.fastq`
 
-* Leon
+#### Leon
 
 Download Leon 1.0.0 source code from the GATB [homepage](http://www.gatb.fr/sources-url/). Follow the package instructions to build the codebase. In order to assess the impact of lossy compression of quality scores in genotyping, compression is followed by decompression to extract the sequence information.
 
@@ -82,7 +84,7 @@ Download Leon 1.0.0 source code from the GATB [homepage](http://www.gatb.fr/sour
 
 **NB**: Make sure that your fastq file doesn't have multiple '.' characters in the filename. E.g. `SRR622461_1.filt.fastq` will **not** decompress correctly whereas a renamed version `SRR622461_1_filt.fastq` will do.
 
-* QVZ
+#### QVZ
 
 Download qvz from its [github repository](https://github.com/mikelhernaez/qvz). Extract, build.
 
@@ -98,7 +100,7 @@ For genotyping, decompression was first done using the following command:
 
 `bin/qvz -c 3 -f 0.8 in.fastq out.qvz`
 
-* Qualcomp
+#### Qualcomp
 
 Download the QualComp [package](http://web.stanford.edu/~iochoa/QualComp.tar.gz) from its [homepage](http://web.stanford.edu/~iochoa/QualComp.html). 
 
@@ -119,21 +121,19 @@ To decompress QualComp files, use the following corresponding commands:
 ### GeneCodeq
 
 You need to download and unpack the the GeneCodeq [corpus](http://www.petagene.com/eval/genecodeq/corpus.tar.gz). See [GeneCodeqGuide] for more details.
-* GeneCodeq with set of variants from 1000 Genomes project
+#### GeneCodeq with set of variants from 1000 Genomes project
 
 `> genecodeq -r /path/to/hs37d5.seq -v /path/to/1kGenomeProjectT16.vcf -i in.fastq -o out.fastq`
 
-* GeneCodeq with no additional variants
+#### GeneCodeq with no additional variants
 
 `> genecodeq -r /path/to/hs37d5.seq -i in.fastq -o out.fastq`
 
-* GeneCodeq, with pre-applied Illumina 8-bin quantisation (and variants from 1000 Genomes project)
+#### GeneCodeq, with pre-applied Illumina 8-bin quantisation (and variants from 1000 Genomes project)
 
+#### GeneCodeq, with pre-applied PB=2 pblock (and variants from 1000 Genomes project)
 
-
-* GeneCodeq, with pre-applied PB=2 pblock (and variants from 1000 Genomes project)
-
-* GeneCodeq, with pre-applied PB=4 pblock (and variants from 1000 Genomes project)
+#### GeneCodeq, with pre-applied PB=4 pblock (and variants from 1000 Genomes project)
 
 ## Reporting bits/QS (bits per quality score)
 
