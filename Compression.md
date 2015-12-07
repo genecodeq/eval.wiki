@@ -80,11 +80,41 @@ Download Leon 1.0.0 source code from the GATB [homepage](http://www.gatb.fr/sour
 
 `leon -file /path/to/in.fastq.leon -d`
 
-*NB*: Make sure that your fastq file doesn't have multiple '.' characters in the filename. E.g. `SRR622461_1.filt.fastq` will *not* decompress correctly whereas a renamed version `SRR622461_1_filt.fastq` will do.
+**NB**: Make sure that your fastq file doesn't have multiple '.' characters in the filename. E.g. `SRR622461_1.filt.fastq` will **not** decompress correctly whereas a renamed version `SRR622461_1_filt.fastq` will do.
 
 * QVZ
 
+Download qvz from its [github repository](https://github.com/mikelhernaez/qvz). Extract, build.
+
+The 'QVZ 0.6' results were obtained by using the following qvz compression options.
+
+`bin/qvz -c 3 -f 0.6 in.fastq out.qvz`
+
+Similarly, 'QVZ 0.8' results were obtained using the following:
+
+`bin/qvz -c 3 -f 0.8 in.fastq out.qvz`
+
+For genotyping, decompression was first done using the following command:
+
+`bin/qvz -c 3 -f 0.8 in.fastq out.qvz`
+
 * Qualcomp
+
+Download the QualComp [package](http://web.stanford.edu/~iochoa/QualComp.tar.gz) from its [homepage](http://web.stanford.edu/~iochoa/QualComp.html). 
+
+To compress fastq files, using r=50 use the following command:
+
+`runCompress.sh -i in.fastq -r 50`
+
+To compress fastq files, using r=150 use the following command:
+
+`runCompress.sh -i in.fastq -r 150`
+
+To decompress QualComp files, use the following corresponding commands:
+
+`./runDecompress.sh -p in -r 50`
+
+`./runDecompress.sh -p in -r 150`
 
 ### GeneCodeq
 
@@ -107,15 +137,42 @@ You need to download and unpack the the GeneCodeq [corpus](http://www.petagene.c
 
 ## Reporting bits/QS (bits per quality score)
 
-After applying compression approaches above, quality scores are extracted out of fastq files and then compressed using three different lossless compressors: bzip2, 7-zip and gzip. 
+After lossy compression approaches above are applied to fastq files, quality scores for each fastq file are extracted out and stored separately. Quality scores are then compressed using three different lossless compressors: bzip2, 7-zip and gzip. This does 
+
 ### Extracting quality scores
 
+The source code for the tool that extracts quality scores from fastq/sam files can be found [here] (qsxtract.cpp). Compile it using gcc with the following command:
+
+`g++ qsxtract.cpp`
+
+Extraction of quality scores is done using the following command:
+
+`qsxtract /path/to/in.fastq -o /path/to/in.fastq.QS`
+
+The resulting QS file is then compressed using standard compression tools: bzip2, 7-zip and gzip. The bits/QS ratio is then calculated using the following formula:
+
 ### Compression
-* bzip2
 
-* 7-zip (PPMd mode)
+* **bzip2**, a block-sorting file compressor.  (Version 1.0.6, 6-Sept-2010.)
 
-`7z a -m0=PPMd SRR622461.filt.leon.fastq.QS.ppmd SRR622461.filt.leon.fastq.QS`
+Command line:
 
-* gzip
+`bzip2 in.fastq.QS`
 
+The command above will create a file named in.fastq.QS.bz2, which can be used to measure bits/QS (sizeof(in.fastq.QS.bz2) * 8 / sizeof(in.fastq.QS)).
+
+* **7-zip**, p7zip Version 9.20, 2010-11-18
+
+Command line for PPMd mode:
+
+`7z a -m0=PPMd in.fastq.QS.ppmd in.fastq.QS`
+
+The command above will compress in.fastq.QS into in.fastq.QS.ppmd. The bits/QS rate can be measured using a similar formula to the one reported in bzip2.
+
+* gzip, version 1.6
+
+Command line:
+
+`gzip in.fastq.QS`
+
+This command produces in.fastq.QS.gz, which can be used to measure file's bits/QS.
