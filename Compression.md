@@ -5,7 +5,7 @@ This page outlines the steps taken to perform compression of the datasets.
 
 #### Illumina 8-bin
 
-Code for applying Illumina 8-bin is available in the file [il8b.cpp](../blob/master/il8b.cpp)
+Code for applying Illumina 8-bin is available in the file [il8b.cpp](../blob/master/src/il8b.cpp)
 
 Compile using gcc with the following command:
 
@@ -17,7 +17,7 @@ Perform il8b quantisation using the following command:
 
 #### PBlock
 
-Code for applying P-Block is available in the file [pblock.cpp](../blob/master/pblock.cpp)
+Code for applying P-Block is available in the file [pblock.cpp](../blob/master/src/pblock.cpp)
 
 Compile using gcc with the following command:
 
@@ -33,7 +33,7 @@ For P-Block P=4, use the following command:
 
 #### RBlock
 
-Code for applying R-Block is available in file [rblock.cpp](../blob/master/rblock.cpp)
+Code for applying R-Block is available in file [rblock.cpp](../blob/master/src/rblock.cpp)
 
 Compile using gcc with the following command:
 
@@ -150,7 +150,7 @@ After lossy compression approaches above are applied to fastq files, quality sco
 
 ### Extracting quality scores
 
-The source code for the tool that extracts quality scores from fastq/sam files can be found in file [qsxtract.cpp] (../blob/master/qsxtract.cpp). Compile it using gcc with the following command:
+The source code for the tool that extracts quality scores from fastq/sam files can be found in file [qsxtract.cpp] (../blob/master/src/qsxtract.cpp). Compile it using gcc with the following command:
 
 `> g++ qsxtract.cpp`
 
