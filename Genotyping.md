@@ -59,7 +59,7 @@ Running this script will produce the mapping (in BAM format) and vcf files using
 
 1. For NA19240 dataset, download the high coverage genotypes from [here](ftp://ftp-trace.ncbi.nih.gov/1000genomes/ftp/phase3/data/NA19240/cg_data/NA19240_lcl_SRR832874.wgs.COMPLETE_GENOMICS.20130401.snps_indels_svs_meis.high_coverage.genotypes.vcf.gz)
 
-1. Download genotypeMetrics.cpp and compile with the following command in gcc:
+1. Download [genotypeMetrics.cpp](../blob/master/src/genotypeMetrics.cpp) and compile with the following command in gcc:
 
 `g++ -o genotypeMetrics genotypeMetrics.cpp` 
 
