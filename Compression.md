@@ -33,7 +33,7 @@ For P-Block P=4, use the following command:
 
 #### RBlock
 
-Code for applying R-Block is available in file [rblock.cpp](../rblock.cpp)
+Code for applying R-Block is available in file [rblock.cpp](../blob/master/rblock.cpp)
 
 Compile using gcc with the following command:
 
@@ -150,7 +150,7 @@ After lossy compression approaches above are applied to fastq files, quality sco
 
 ### Extracting quality scores
 
-The source code for the tool that extracts quality scores from fastq/sam files can be found in file [qsxtract.cpp] (../qsxtract.cpp). Compile it using gcc with the following command:
+The source code for the tool that extracts quality scores from fastq/sam files can be found in file [../blob/master/qsxtract.cpp] (../qsxtract.cpp). Compile it using gcc with the following command:
 
 `> g++ qsxtract.cpp`
 
