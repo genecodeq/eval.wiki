@@ -117,7 +117,7 @@ To decompress QualComp files, use the following corresponding commands:
 
 ### GeneCodeq
 
-You need to download and unpack the the GeneCodeq [corpus](http://www.petagene.com/eval/genecodeq/corpus.tar.gz). See [GeneCodeqGuide] for more details.
+You need to download and unpack the the GeneCodeq [corpus](http://www.petagene.com/eval/genecodeq/corpus.tar.gz). See [GeneCodeq Guide](./GeneCodeqGuide) for more details.
 #### GeneCodeq with set of variants from 1000 Genomes project
 
 `> genecodeq -r /path/to/hs37d5.seq -v /path/to/1kGenomeProjectT16.vcf -i in.fastq -o out.fastq`
