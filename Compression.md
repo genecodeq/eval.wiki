@@ -93,9 +93,9 @@ Similarly, 'QVZ 0.8' results were obtained using the following:
 
 `bin/qvz -c 3 -r 0.8 in.fastq out.qvz`
 
-For genotyping, decompression was first done using the following command:
+To decompress qvz files, use the following corresponding commands:
 
-`bin/qvz -c 3 -f 0.8 in.fastq out.qvz`
+
 
 #### Qualcomp
 
@@ -128,9 +128,21 @@ You need to download and unpack the the GeneCodeq [corpus](http://www.petagene.c
 
 #### GeneCodeq, with pre-applied Illumina 8-bin quantisation (and variants from 1000 Genomes project)
 
+1. Apply Illumina 8-bin: `il8b convert in.fastq -o in.il8b.fastq`
+
+1. Apply GeneCodeq: `genecodeq -r /path/to/hs37d5.seq -v /path/to/1kGenomeProjectT16.vcf -i in.il8b.fastq -o out.fastq`
+
 #### GeneCodeq, with pre-applied PB=2 pblock (and variants from 1000 Genomes project)
 
+1. Apply P-Block: `pblock in.fastq 4 > in.pb2.fastq`
+
+1. Apply GeneCodeq: `genecodeq -r /path/to/hs37d5.seq -v /path/to/1kGenomeProjectT16.vcf -i in.pb2.fastq -o out.fastq`
+
 #### GeneCodeq, with pre-applied PB=4 pblock (and variants from 1000 Genomes project)
+
+1. Apply P-Block: `pblock in.fastq 8 > in.pb4.fastq`
+
+1. Apply GeneCodeq: `genecodeq -r /path/to/hs37d5.seq -v /path/to/1kGenomeProjectT16.vcf -i in.pb4.fastq -o out.fastq`
 
 ## Reporting bits/QS (bits per quality score)
 
