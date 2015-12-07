@@ -4,10 +4,10 @@ GeneCodeq utilises coding theory as a foundation and uses available evidence und
 
 This site contains information and related instructions about the following:
 
-1. Using GeneCodeq - see instructions in GeneCodeq-Guide
+1. [Using GeneCodeq](GeneCodeqGuide)
 
-1. Datasets - sample datasets used for the evaluation
+1. Datasets - [sample datasets used for the evaluation](Datasets)
 
-1. Compression - see further details on Compression 
+1. Compression - [see further details on compression](Compression)
 
-1. Genotyping - see further details on Genotyping
+1. Genotyping - [see further details on genotyping](Genotyping)
