@@ -5,7 +5,7 @@ This page outlines the steps taken to perform compression of the datasets.
 
 #### Illumina 8-bin
 
-Code for applying Illumina 8-bin is available in the github repository (il8b.cpp)
+Code for applying Illumina 8-bin is available in the file [il8b.cpp](../il8b.cpp)
 
 Compile using gcc with the following command:
 
@@ -17,7 +17,7 @@ Perform il8b quantisation using the following command:
 
 #### PBlock
 
-Code for applying P-Block is available in the github repository (pblock.cpp)
+Code for applying P-Block is available in the file [pblock.cpp](../pblock.cpp)
 
 Compile using gcc with the following command:
 
@@ -33,7 +33,7 @@ For P-Block P=4, use the following command:
 
 #### RBlock
 
-Code for applying R-Block is available in the github repository (rblock.cpp)
+Code for applying R-Block is available in file [rblock.cpp](../rblock.cpp)
 
 Compile using gcc with the following command:
 
@@ -150,7 +150,7 @@ After lossy compression approaches above are applied to fastq files, quality sco
 
 ### Extracting quality scores
 
-The source code for the tool that extracts quality scores from fastq/sam files can be found [here] (qsxtract.cpp). Compile it using gcc with the following command:
+The source code for the tool that extracts quality scores from fastq/sam files can be found in file [qsxtract.cpp] (../qsxtract.cpp). Compile it using gcc with the following command:
 
 `> g++ qsxtract.cpp`
 
@@ -170,7 +170,7 @@ Command line:
 
 `> bzip2 in.fastq.QS`
 
-The command above will create a file named in.fastq.QS.bz2, which can be used to measure bits/QS (sizeof(in.fastq.QS.bz2) * 8 / sizeof(in.fastq.QS)).
+The command above will create a file named `in.fastq.QS.bz2`, which can be used to measure bits/QS `(sizeof(in.fastq.QS.bz2) * 8 / sizeof(in.fastq.QS))`.
 
 #### 7-zip PPMd
 
@@ -180,11 +180,11 @@ Command line:
 
 `> 7z a -m0=PPMd in.fastq.QS.ppmd in.fastq.QS`
 
-The command above will compress in.fastq.QS into in.fastq.QS.ppmd. The bits/QS rate can be measured using a similar formula to the one reported in bzip2.
+The command above will compress `in.fastq.QS` into `in.fastq.QS.ppmd`. The bits/QS rate can be measured using a similar formula to the one reported in bzip2.
 
 #### GZIP
 
-* gzip, version 1.6
+* **gzip**, version 1.6
 
 Command line:
 
