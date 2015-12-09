@@ -97,7 +97,7 @@ Similarly, 'QVZ 0.8' results were obtained using the following:
 
 `> bin/qvz -c 3 -r 0.8 -u in.fastq.qvz.Q in.fastq out.qvz`
 
-The commands above will output the compressed qvz quality scores to out.qvz and uncompressed quality scores to in.fastq.qvz.Q. For genotyping analysis, the uncompressed file can be used to produce the corresponding qvz fastq files. In order to do this, we need to replace the quality scores in the original fastq file with ones derived by qvz. The tool with source code in [mergeq.cpp](../blob/master/mergeq.cpp) can be used for this. Download and compile in gcc using:
+The commands above will output the compressed qvz quality scores to out.qvz and uncompressed quality scores to in.fastq.qvz.Q. For genotyping analysis, the uncompressed file can be used to produce the corresponding qvz fastq files. In order to do this, we need to replace the quality scores in the original fastq file with ones derived by qvz. The tool with source code in [mergeq.cpp](../blob/master/src/mergeq.cpp) can be used for this. Download and compile in gcc using:
 
 `> g++ mergeq.cpp -o mergeq`
 
