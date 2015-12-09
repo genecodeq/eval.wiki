@@ -83,19 +83,29 @@ Download Leon 1.0.0 source code from the GATB [homepage](http://www.gatb.fr/sour
 
 #### QVZ
 
-Download qvz from its [github repository](https://github.com/mikelhernaez/qvz). Extract, build.
+Download qvz from its [github repository](https://github.com/mikelhernaez/qvz). Unpack and build.
 
-The 'QVZ 0.6' results were obtained by using the following qvz compression options.
+Since qvz will compress quality scores only (and not entire FASTQ files), one needs to extract quality scores from FASTQ files of the dataset. This can be achieved using the following command in Linux systems:
 
-`> qvz -c 3 -r 0.6 in.fastq out.qvz`
+`> awk '!(NR%4)' in.fastq > in.fastq.Q`
+
+The 'QVZ 0.6' results were obtained by using the following qvz compression options:
+
+`> bin/qvz -c 3 -r 0.6 -u in.fastq.qvz.Q in.fastq.Q out.qvz`
 
 Similarly, 'QVZ 0.8' results were obtained using the following:
 
-`> bin/qvz -c 3 -r 0.8 in.fastq out.qvz`
+`> bin/qvz -c 3 -r 0.8 -u in.fastq.qvz.Q in.fastq out.qvz`
 
-To decompress qvz files, use the following corresponding commands:
+The commands above will output the compressed qvz quality scores to out.qvz and uncompressed quality scores to in.fastq.qvz.Q. For genotyping analysis, the uncompressed file can be used to produce the corresponding qvz fastq files. In order to do this, we need to replace the quality scores in the original fastq file with ones derived by qvz. The tool with source code in [mergeq.cpp](../blob/master/mergeq.cpp) can be used for this. Download and compile in gcc using:
 
-* ...
+`> g++ mergeq.cpp -o mergeq`
+
+Use the `merge` tool in the following way:
+
+`> cat in.fastq.qvz.Q | mergeq in.fastq > out.qvz.fastq`
+
+The output of merge can then be used for mapping and variant calling.
 
 #### Qualcomp
 
